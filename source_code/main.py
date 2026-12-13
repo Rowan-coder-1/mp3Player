@@ -11,6 +11,8 @@ is_playing_audio = False
 
 played_file = 0
 
+paused = False
+
 def toggle_button():
     global is_playing
     if is_playing:
@@ -42,20 +44,24 @@ def validate_file():
         play_audio(file)
 
 def play_audio(file):
+    if paused:
+        mixer.unpause()
+        return
     global is_playing_audio
     is_playing_audio = True
     global volume
     
     global played_file
-    played_file = mixer.music(file)
+    played_file = mixer.Sound(file)
     played_file.set_volume(volume)
     played_file.play()
 
 def  stop_audio():
     global is_playing_audio
     if is_playing_audio:
-        global played_file
-        played_file.music.pause()
+        global paused
+        paused = True
+        mixer.pause()
 
 root = tk.Tk()
 root.title("MP3 Player")
