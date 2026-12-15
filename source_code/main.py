@@ -1,8 +1,11 @@
-from pygame import mixer
-import tkinter as tk
-import errors as error
-import audio
 import os
+import tkinter as tk
+
+from pygame import mixer
+
+import audio
+import errors as error
+import system_management as sysman
 
 is_playing = False
 
@@ -15,13 +18,17 @@ def validate_file(event):
     file = file_inserter.get()
     if file == "" or file == " ":
         error.nameless_file()
+
         return
     elif not os.path.exists(file):
         error.unexisting_file()
+        return
     elif file != backup_file:
         backup_file = file
+        play_button.config(text="Pause")
         mixer.music.load(backup_file)
         mixer.music.play()
+        return
     else:
         toggle_button(file)
 
@@ -55,9 +62,13 @@ file_inserter = tk.Entry(root)
 file_inserter.pack()
 file_inserter.bind("<Return>", validate_file)
 
+
 list_of_files = tk.Listbox(root)
 list_of_files.pack()
+avaliable_files = sysman.get_files()
 
+for files in avaliable_files:
+    list_of_files.insert(tk.END, files)
 root.mainloop()
 
 close_app()
