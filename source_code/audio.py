@@ -1,5 +1,4 @@
 from pygame import mixer
-import errors as error
 
 is_playing = False
 
@@ -21,10 +20,10 @@ def play_audio(file):
     mixer.music.play()
 
 def  pause_audio():
-
     print("It shouldn't play anything")
 
     global paused
+    global is_playing_audio
     is_playing_audio = False
     paused = True
     mixer.music.pause()
@@ -35,4 +34,3 @@ def stop_all():
         return
 
     mixer.music.stop()
-    mixer.music.start()

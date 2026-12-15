@@ -10,7 +10,7 @@ has_file_changed = False
 
 backup_file = ""
 
-def validate_file(file):   
+def validate_file(file):
     global has_file_changed
     global backup_file
     if file == "" or file == " ":
@@ -22,6 +22,10 @@ def validate_file(file):
         play_button.config(text="Play")
         return
     elif not has_file_changed or file != backup_file:
+        global is_playing
+        is_playing = True
+        play_button.config(text="Pause")
+
         has_file_changed = False
         backup_file = file
         mixer.music.load(backup_file)
@@ -55,14 +59,17 @@ root.geometry("400x575")
 mixer.init()
 
 play_button = tk.Button(root, text="Play", command=lambda: toggle_button("<Return>"))
-play_button.grid(column=0, row=0)
+play_button.pack()
 
 stop_music = tk.Button(root, text="Stop", command=audio.stop_all)
-stop_music.grid(column=0, row=1)
+stop_music.pack()
 
 file_inserter = tk.Entry(root)
-file_inserter.grid(column=1, row=3)
+file_inserter.pack()
 file_inserter.bind("<Return>", toggle_button)
+
+list_of_files = tk.Listbox(root)
+list_of_files.pack()
 
 root.mainloop()
 
